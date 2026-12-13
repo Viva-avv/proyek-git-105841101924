@@ -1,6 +1,6 @@
 # Kalkulator interaktif - Nur Aviva (105841101924)
 
-JUDUL = "=== Kalkulator Praktikum Git ==="
+JUDUL = "=== Kalkulator Praktikum Git - Nur Aviva ==="
 
 
 def tambah(a, b):
