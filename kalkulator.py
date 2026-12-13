@@ -36,10 +36,19 @@ def tampilkan_menu():
     print("0. Keluar")
 
 
+def baca_angka(prompt):
+    while True:
+        teks = input(prompt).strip().replace(",", ".")
+        try:
+            return float(teks)
+        except ValueError:
+            print("Input harus berupa angka, coba lagi.")
+
+
 def hitung(kode):
     nama, simbol, fungsi = OPERASI[kode]
-    a = float(input("Bilangan pertama: "))
-    b = float(input("Bilangan kedua: "))
+    a = baca_angka("Bilangan pertama: ")
+    b = baca_angka("Bilangan kedua: ")
     try:
         hasil = fungsi(a, b)
     except ValueError as e:
