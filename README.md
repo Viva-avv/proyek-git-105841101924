@@ -24,7 +24,7 @@ Pembagian dengan nol tidak menghentikan program; yang muncul adalah pesan
 Contoh sesi:
 
 ```text
-=== Kalkulator Interaktif ===
+=== Kalkulator Praktikum Git - Nur Aviva ===
 1. Tambah
 2. Kurang
 3. Kali
