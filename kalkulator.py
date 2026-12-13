@@ -1,6 +1,6 @@
 # Kalkulator interaktif - Nur Aviva (105841101924)
 
-JUDUL = "=== Kalkulator Interaktif ==="
+JUDUL = "=== Kalkulator Interaktif - Nur Aviva ==="
 
 
 def tambah(a, b):
