@@ -21,6 +21,8 @@ def bagi(a, b):
     return a / b
 
 
+RIWAYAT = []
+
 OPERASI = {
     "1": ("Tambah", "+", tambah),
     "2": ("Kurang", "-", kurang),
@@ -33,6 +35,7 @@ def tampilkan_menu():
     print(JUDUL)
     for kode, (nama, _, _) in OPERASI.items():
         print(f"{kode}. {nama}")
+    print("9. Lihat riwayat")
     print("0. Keluar")
 
 
@@ -54,7 +57,17 @@ def hitung(kode):
     except ValueError as e:
         print(f"Error: {e}")
         return
-    print(f"{a} {simbol} {b} = {hasil}")
+    baris = f"{a} {simbol} {b} = {hasil}"
+    RIWAYAT.append(baris)
+    print(baris)
+
+
+def tampilkan_riwayat():
+    if not RIWAYAT:
+        print("Riwayat masih kosong.")
+        return
+    for nomor, baris in enumerate(RIWAYAT, start=1):
+        print(f"{nomor}. {baris}")
 
 
 def main():
@@ -64,7 +77,9 @@ def main():
         if pilihan == "0":
             print("Terima kasih!")
             break
-        if pilihan in OPERASI:
+        if pilihan == "9":
+            tampilkan_riwayat()
+        elif pilihan in OPERASI:
             hitung(pilihan)
         else:
             print("Pilihan tidak dikenal.")
