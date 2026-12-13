@@ -16,6 +16,8 @@ def kali(a, b):
 
 
 def bagi(a, b):
+    if b == 0:
+        raise ValueError("tidak bisa membagi dengan nol")
     return a / b
 
 
@@ -38,7 +40,11 @@ def hitung(kode):
     nama, simbol, fungsi = OPERASI[kode]
     a = float(input("Bilangan pertama: "))
     b = float(input("Bilangan kedua: "))
-    hasil = fungsi(a, b)
+    try:
+        hasil = fungsi(a, b)
+    except ValueError as e:
+        print(f"Error: {e}")
+        return
     print(f"{a} {simbol} {b} = {hasil}")
 
 
