@@ -3,9 +3,33 @@
 JUDUL = "=== Kalkulator Interaktif ==="
 
 
+def tambah(a, b):
+    return a + b
+
+
+def kurang(a, b):
+    return a - b
+
+
+OPERASI = {
+    "1": ("Tambah", "+", tambah),
+    "2": ("Kurang", "-", kurang),
+}
+
+
 def tampilkan_menu():
     print(JUDUL)
+    for kode, (nama, _, _) in OPERASI.items():
+        print(f"{kode}. {nama}")
     print("0. Keluar")
+
+
+def hitung(kode):
+    nama, simbol, fungsi = OPERASI[kode]
+    a = float(input("Bilangan pertama: "))
+    b = float(input("Bilangan kedua: "))
+    hasil = fungsi(a, b)
+    print(f"{a} {simbol} {b} = {hasil}")
 
 
 def main():
@@ -15,7 +39,10 @@ def main():
         if pilihan == "0":
             print("Terima kasih!")
             break
-        print("Pilihan tidak dikenal.")
+        if pilihan in OPERASI:
+            hitung(pilihan)
+        else:
+            print("Pilihan tidak dikenal.")
 
 
 if __name__ == "__main__":
